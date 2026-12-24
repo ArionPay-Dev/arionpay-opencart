@@ -76,7 +76,9 @@ class ControllerExtensionPaymentArionpay extends Controller {
 			return;
 		}
 
-		if (\ArionPay\Webhook::isTestEvent($event)) {
+		// "Send test webhook" events (ids evt_test_... and inv_test_...) never touch an order. Not the top-level "test" flag:
+		// since ArionPay 2.0.78 real events of test invoices carry it too, and in test mode those still pay the order.
+		if (strpos((string)$event['id'], 'evt_test_') === 0 || strpos((string)($event['data']['invoice']['id'] ?? ''), 'inv_test_') === 0) {
 			$this->log('Verified ArionPay test webhook received (' . $event['type'] . ').');
 			$this->respond(200, array('received' => true, 'test_event' => true));
 			return;
@@ -162,7 +164,7 @@ class ControllerExtensionPaymentArionpay extends Controller {
 		$base = (string)$this->config->get('payment_arionpay_base_url');
 		return new \ArionPay\Client((string)$this->config->get('payment_arionpay_api_key'), (string)$this->config->get('payment_arionpay_api_secret'), array(
 			'baseUrl' => $base !== '' ? $base : 'https://merchant.arionpay.com',
-			'appInfo' => 'opencart/' . VERSION . ' arionpay-opencart/1.0.0',
+			'appInfo' => 'opencart/' . VERSION . ' arionpay-opencart/1.0.1',
 		));
 	}
 

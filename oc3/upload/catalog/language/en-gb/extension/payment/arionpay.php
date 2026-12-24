@@ -25,6 +25,7 @@ $_['note_expired']         = 'ArionPay invoice {id} expired without full payment
 $_['note_review']          = 'ArionPay invoice {id} needs your review in the ArionPay dashboard: {reason} The order status was not changed.';
 $_['note_double']          = 'ArionPay reports invoice {id} as paid, but this order already has a paid status. If it was paid another way, this may be a double payment: check your wallet and refund the customer if needed.';
 $_['note_closed']          = 'ArionPay reports invoice {id} as paid, but this order is refunded, reversed, voided or charged back. The order was not changed.';
+$_['note_test_live']       = 'ArionPay invoice {id} is a TEST invoice (paid with pretend money, no real payment). This shop is now in live mode, so the order was NOT marked paid.';
 $_['note_mismatch']        = 'ArionPay invoice %s is paid (%s %s), but that does not match this order\'s total (%s %s), so the order was NOT marked paid. Please check the order and the invoice.';
 
 // Error

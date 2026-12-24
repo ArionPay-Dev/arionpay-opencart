@@ -160,6 +160,12 @@ class Arionpay extends \Opencart\System\Engine\Model {
 			$this->note($order, $this->text('note_closed', $invoice));
 			return;
 		}
+		// Anyone can pay a test invoice with pretend money on its checkout page: in live mode it never pays an order,
+		// even one placed while the shop was still in test mode.
+		if (!empty($invoice['test']) && !$this->config->get('payment_arionpay_test')) {
+			$this->note($order, $this->text('note_test_live', $invoice));
+			return;
+		}
 
 		// The invoice must still match the order: same currency, same total to the cent (not a payment tolerance:
 		// it catches an order whose total was edited after the customer was sent to pay).
